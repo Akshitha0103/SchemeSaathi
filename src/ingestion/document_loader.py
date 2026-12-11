@@ -98,3 +98,29 @@ def load_document(file_path):
         )
 
     return text
+def load_pdf_with_metadata(file_path):
+
+    reader = PdfReader(file_path)
+
+    documents = []
+
+    for page_number, page in enumerate(reader.pages, start=1):
+
+        page_text = page.extract_text() or ""
+
+        if not page_text.strip():
+            continue
+
+        document = {
+            "content": page_text,
+            "metadata": {
+                "source": Path(file_path).name,
+                "file_path": str(file_path),
+                "page": page_number,
+                "file_type": "pdf"
+            }
+        }
+
+        documents.append(document)
+
+    return documents
