@@ -1,47 +1,17 @@
 
-# from src.retrieval.vector_store import load_vector_store
-
-
-# def retrieve_documents(query, k=3):
-
-#     # Load the existing vector database
-#     vector_store = load_vector_store()
-
-#     # Search for relevant document chunks
-#     results = vector_store.similarity_search(
-#         query,
-#         k=k
-#     )
-
-#     retrieved_documents = []
-
-#     for document in results:
-
-#         retrieved_documents.append({
-#             "content": document.page_content,
-#             "metadata": document.metadata
-#         })
-
-#     return retrieved_documents
-
-
-
-
 from src.retrieval.vector_store import load_vector_store
 
 
-def retrieve_documents(query, k=3, government=None):
+def retrieve_documents(query, k=4, government=None, max_distance=None):
 
     vector_store = load_vector_store()
 
     search_filter = None
 
     if government:
-        search_filter = {
-            "government": government
-        }
+        search_filter = {"government": government}
 
-    results = vector_store.similarity_search(
+    results = vector_store.similarity_search_with_score(
         query,
         k=k,
         filter=search_filter
@@ -49,11 +19,16 @@ def retrieve_documents(query, k=3, government=None):
 
     retrieved_documents = []
 
-    for document in results:
+    for document, distance in results:
+
+        # Apply a distance threshold only when one is configured.
+        if max_distance is not None and distance > max_distance:
+            continue
 
         retrieved_documents.append({
             "content": document.page_content,
-            "metadata": document.metadata
+            "metadata": document.metadata,
+            "distance": float(distance)
         })
 
     return retrieved_documents

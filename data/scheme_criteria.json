@@ -1,0 +1,16 @@
+
+[
+    {
+        "scheme_id": "DEMO001",
+        "scheme_name": "Example Education Scholarship",
+        "annual_income_max": 250000,
+        "education_levels": [
+            "Undergraduate",
+            "Postgraduate"
+        ],
+        "eligible_states": [
+            "Telangana",
+            "All India"
+        ]
+    }
+]
